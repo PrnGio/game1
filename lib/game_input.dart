@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 class GameInput extends StatelessWidget {
@@ -5,6 +8,7 @@ class GameInput extends StatelessWidget {
 
   final void Function(String) onSubmitGuess;
   final _textEditingController = TextEditingController();
+  final _focusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,8 @@ class GameInput extends StatelessWidget {
             child: TextField(
               controller: _textEditingController,
               onSubmitted: (input) {
-                print(_textEditingController.text);
+                onSubmitGuess(_textEditingController.text);
+                _textEditingController.clear();
               },
               maxLength: 5,
               decoration: InputDecoration(
@@ -27,6 +32,14 @@ class GameInput extends StatelessWidget {
             ),
           ),
         ),
+        if (Platform.isAndroid)
+          IconButton(
+            icon: Icon(Icons.send
+            ),
+            onPressed: () {
+              
+            },
+          ),
       ],
     );
   }

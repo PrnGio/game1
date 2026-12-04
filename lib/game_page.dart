@@ -1,5 +1,3 @@
-import 'package:game1/game_input.dart';
-
 import 'game.dart';
 import 'tile.dart';
 import 'package:flutter/material.dart';
@@ -24,9 +22,6 @@ class GamePage extends StatelessWidget {
               for (final letter in guess)
                 Tile(letter.char, letter.type)
             ]),
-            GameInput(onSubmitGuess: (input) {
-              print("Submitted guess: $input");
-            }),
         ],
       ),
     );
