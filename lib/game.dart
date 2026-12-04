@@ -106,7 +106,7 @@ class Game {
     if (activeIndex == -1) return 0;
     return maxGuesses - activeIndex;
   }
-
+  
   /// Whether the most recent guess matches the hidden word.
   bool get didWin {
     if (_guesses.first.isEmpty) return false;
