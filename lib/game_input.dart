@@ -15,9 +15,8 @@ class GameInput extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: TextField(
               controller: _textEditingController,
-              onSubmitted: (value) {
-                onSubmitGuess(value);
-                _textEditingController.clear();
+              onSubmitted: (input) {
+                print(_textEditingController.text);
               },
               maxLength: 5,
               decoration: InputDecoration(
